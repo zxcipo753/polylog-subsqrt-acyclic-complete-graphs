@@ -1,0 +1,330 @@
+{
+  "conditional_path_inequalities": 6375,
+  "first_returns": {
+    "dense_prime_interval_pairs": 52,
+    "maximum_interior_multiplicity": 3,
+    "maximum_return": 5
+  },
+  "fresh_color_counting": {
+    "fresh_colors_per_degree": 8,
+    "reconstructed_alternations": 840,
+    "rejections_per_degree": "17/3"
+  },
+  "moments": {
+    "bin_histograms": 1996,
+    "distinct_source_moment_orders": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "permutations_through_order_seven": 5913
+  },
+  "overlapping_traces": {
+    "histories": 140,
+    "known_closings": 76,
+    "repeated_source_cycles_excluded": 160,
+    "shared_nonanchor_sources": 84,
+    "unexposed_closings": 92
+  },
+  "prolongations": {
+    "additional_two_level_graphs": {
+      "100": {
+        "inner": {
+          "color_pairs": 1596,
+          "colors_used": 57,
+          "edges": 2304,
+          "vertices_per_side": 48
+        },
+        "outer": {
+          "color_pairs": 6786,
+          "colors_used": 117,
+          "edges": 10000,
+          "vertices_per_side": 100
+        }
+      },
+      "194": {
+        "inner": {
+          "color_pairs": 5565,
+          "colors_used": 106,
+          "edges": 8836,
+          "vertices_per_side": 94
+        },
+        "outer": {
+          "color_pairs": 23220,
+          "colors_used": 216,
+          "edges": 37636,
+          "vertices_per_side": 194
+        }
+      }
+    },
+    "affine_corner": {
+      "color_pairs": 1653,
+      "colors_used": 58,
+      "edges": 2916,
+      "vertices_per_side": 54
+    },
+    "corner_overlay_statistics": {
+      "100": {
+        "hits": 104,
+        "largest_overlay": 8,
+        "maximum_hit_degree": 6,
+        "maximum_mixed_rectangles": 4,
+        "maximum_sum_of_root_probabilities": "19906/3465",
+        "overlays": 2650
+      },
+      "194": {
+        "hits": 265,
+        "largest_overlay": 10,
+        "maximum_hit_degree": 9,
+        "maximum_mixed_rectangles": 7,
+        "maximum_sum_of_root_probabilities": "917421149/140900760",
+        "overlays": 9312
+      },
+      "206": {
+        "hits": 236,
+        "largest_overlay": 11,
+        "maximum_hit_degree": 8,
+        "maximum_mixed_rectangles": 7,
+        "maximum_sum_of_root_probabilities": "1028182175/162954792",
+        "overlays": 11628
+      },
+      "30": {
+        "hits": 14,
+        "largest_overlay": 4,
+        "maximum_hit_degree": 4,
+        "maximum_mixed_rectangles": 1,
+        "maximum_sum_of_root_probabilities": "10/3",
+        "overlays": 448
+      }
+    },
+    "graphs": {
+      "100": {
+        "color_pairs": 6441,
+        "colors_used": 114,
+        "edges": 10000,
+        "vertices_per_side": 100
+      },
+      "194": {
+        "color_pairs": 21736,
+        "colors_used": 209,
+        "edges": 37636,
+        "vertices_per_side": 194
+      },
+      "205": {
+        "color_pairs": 26335,
+        "colors_used": 230,
+        "edges": 42025,
+        "vertices_per_side": 205
+      },
+      "206": {
+        "color_pairs": 26335,
+        "colors_used": 230,
+        "edges": 42436,
+        "vertices_per_side": 206
+      },
+      "30": {
+        "color_pairs": 820,
+        "colors_used": 41,
+        "edges": 900,
+        "vertices_per_side": 30
+      }
+    },
+    "grid_and_six_cycle": {
+      "forced_grid_cells": 25,
+      "hits": 247,
+      "largest_overlay": 28,
+      "maximum_hit_degree": 17,
+      "maximum_mixed_rectangles": 6,
+      "maximum_sum_of_root_probabilities": "34161/4760",
+      "overlays": 2650,
+      "prescribed_source_labels": 13,
+      "six_cycle_hit_sources": [
+        15,
+        9,
+        9
+      ]
+    }
+  },
+  "sieve": {
+    "available_mass": "133/250",
+    "exponent": "117/250",
+    "four_bins_per_level_upper_sum": "1974464/3740625",
+    "integral": "1958752/3740625",
+    "levels": [
+      {
+        "error_exponents": [
+          "383/1000",
+          "899/2000",
+          "1399/3000"
+        ],
+        "interval": [
+          "117/250",
+          "1/2"
+        ],
+        "level": "133/1000"
+      },
+      {
+        "error_exponents": [
+          "757/2000",
+          "1867/4000",
+          "107/240"
+        ],
+        "interval": [
+          "1/2",
+          "133/250"
+        ],
+        "level": "9/80"
+      }
+    ],
+    "selberg_radii": [
+      2,
+      7,
+      16,
+      31
+    ]
+  },
+  "weighted_blocks": {
+    "balanced_multipartite": {
+      "2x220": {
+        "color_pairs": 26335,
+        "colors_used": 230,
+        "degree": 220,
+        "edges": 48400,
+        "vertices": 440
+      },
+      "2x72": {
+        "color_pairs": 2701,
+        "colors_used": 74,
+        "degree": 72,
+        "edges": 5184,
+        "vertices": 144
+      },
+      "3x12": {
+        "color_pairs": 378,
+        "colors_used": 28,
+        "degree": 24,
+        "edges": 432,
+        "vertices": 36
+      },
+      "3x20": {
+        "color_pairs": 946,
+        "colors_used": 44,
+        "degree": 40,
+        "edges": 1200,
+        "vertices": 60
+      }
+    },
+    "bipartite": {
+      "1": {
+        "color_pairs": 0,
+        "colors_used": 1,
+        "edges": 1,
+        "vertices_per_side": 1
+      },
+      "24": {
+        "color_pairs": 378,
+        "colors_used": 28,
+        "edges": 576,
+        "vertices_per_side": 24
+      },
+      "60": {
+        "color_pairs": 2145,
+        "colors_used": 66,
+        "edges": 3600,
+        "vertices_per_side": 60
+      },
+      "8": {
+        "color_pairs": 45,
+        "colors_used": 10,
+        "edges": 64,
+        "vertices_per_side": 8
+      },
+      "90": {
+        "color_pairs": 4851,
+        "colors_used": 99,
+        "edges": 8100,
+        "vertices_per_side": 90
+      }
+    },
+    "complete": {
+      "12": {
+        "color_pairs": 105,
+        "colors_used": 15,
+        "degree": 11,
+        "edges": 66,
+        "vertices": 12
+      },
+      "2": {
+        "color_pairs": 0,
+        "colors_used": 1,
+        "degree": 1,
+        "edges": 1,
+        "vertices": 2
+      },
+      "240": {
+        "color_pairs": 32385,
+        "colors_used": 255,
+        "degree": 239,
+        "edges": 28680,
+        "vertices": 240
+      },
+      "30": {
+        "color_pairs": 595,
+        "colors_used": 35,
+        "degree": 29,
+        "edges": 435,
+        "vertices": 30
+      },
+      "90": {
+        "color_pairs": 4851,
+        "colors_used": 99,
+        "degree": 89,
+        "edges": 4005,
+        "vertices": 90
+      }
+    },
+    "cyclic_weight_orders_tested": 32,
+    "factorizations_tested_in_full": [
+      4,
+      6,
+      10,
+      16
+    ],
+    "refined_orbits_at_prime_1009": {
+      "t=2,k=5": 390,
+      "t=3,k=7": 2450,
+      "t=4,k=11": 12782,
+      "t=5,k=11": 25740,
+      "t=6,k=13": 46046
+    }
+  },
+  "winding": {
+    "other_slope_color_difference_cases": 6294,
+    "other_slopes_through_prime": 23,
+    "slope_two_color_difference_cases": 33240,
+    "slope_two_prime_interval_pairs": 669,
+    "slope_two_prime_interval_pairs_through_p_minus_two": 650,
+    "slope_two_primes": [
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37,
+      41,
+      43,
+      47,
+      53,
+      59,
+      61,
+      67,
+      71,
+      73
+    ]
+  }
+}

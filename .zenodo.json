@@ -1,0 +1,107 @@
+{
+  "title": "Polylogarithmic and sub-square-root acyclic edge colorings of complete bipartite, complete, and multipartite graphs",
+  "resource_type": {
+    "id": "publication-preprint"
+  },
+  "publication_date": "2026-12-10",
+  "version": "1.0.0",
+  "publisher": "Zenodo",
+  "creators": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Qian",
+        "family_name": "Peng",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0009-2486-2485"
+          }
+        ]
+      },
+      "affiliations": []
+    },
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Peiwei",
+        "family_name": "Wu",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0008-3096-1669"
+          }
+        ]
+      },
+      "affiliations": []
+    }
+  ],
+  "contributors": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Qian",
+        "family_name": "Peng",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0009-2486-2485"
+          }
+        ]
+      },
+      "affiliations": [],
+      "role": {
+        "id": "contactperson"
+      }
+    }
+  ],
+  "description": "For 1 <= m <= n, the acyclic chromatic index of the complete bipartite graph K(m,n) is at most n + O((log n)^3). Parallel prolongation of a prime-order Latin square gives a common boundary set for pairs of field colors and first-return matchings of logarithmic multiplicity. A randomized repair permits recursive use of a smaller acyclic coloring. Explicit weighted block constructions give kp colors at order k(p-1) for balanced complete bipartite graphs when p > k is prime, and for complete graphs when k is also odd. Symmetric weights extend the construction to blow-ups of unions of perfect matchings. A two-level Selberg sieve produces an integer with a large prime factor and a small cofactor coprime to any fixed modulus in every sufficiently large interval (x, x + x^(117/250)]. Consequently, complete graphs on n vertices admit n + O(n^(117/250)) colors, and complete t-partite graphs with parts of size m admit (t-1)m + O_t(m^(117/250)) colors for each fixed t >= 2.",
+  "subjects": [
+    {
+      "subject": "Acyclic edge coloring"
+    },
+    {
+      "subject": "Complete bipartite graphs"
+    },
+    {
+      "subject": "Complete multipartite graphs"
+    },
+    {
+      "subject": "Latin square prolongation"
+    },
+    {
+      "subject": "One-factorization"
+    },
+    {
+      "subject": "Short intervals"
+    },
+    {
+      "subject": "Selberg sieve"
+    },
+    {
+      "subject": "05C15"
+    },
+    {
+      "subject": "05B15"
+    },
+    {
+      "subject": "05D40"
+    },
+    {
+      "subject": "11N25"
+    },
+    {
+      "subject": "11N36"
+    }
+  ],
+  "languages": [
+    {
+      "id": "eng"
+    }
+  ],
+  "rights": [
+    {
+      "id": "cc-by-4.0"
+    }
+  ]
+}

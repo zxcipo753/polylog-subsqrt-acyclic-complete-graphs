@@ -1,0 +1,1208 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=1.06in,right=1.06in,top=.90in,bottom=.94in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,tikz,needspace}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{30,63,81}
+\definecolor{fieldblue}{RGB}{36,91,124}
+\definecolor{fieldrust}{RGB}{150,75,43}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ bookmarksnumbered=true,
+ pdftitle={Polylogarithmic and sub-square-root acyclic edge colorings of complete bipartite, complete, and multipartite graphs},
+ pdfauthor={Qian Peng and Peiwei Wu},
+ pdfsubject={Acyclic edge coloring, one-factorizations, and primes in short intervals},
+ pdfkeywords={acyclic edge coloring, complete bipartite graphs, complete multipartite graphs, Latin square prolongation, one-factorization, short intervals, Selberg sieve, 05C15, 05B15, 05D40, 11N25, 11N36}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\set}[1]{\{#1\}}
+\linespread{0.99}
+\raggedbottom
+\setlength{\emergencystretch}{1.2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\title{Polylogarithmic and sub-square-root acyclic edge colorings of complete bipartite, complete, and multipartite graphs}
+\author{\href{https://orcid.org/0009-0009-2486-2485}{Qian Peng}%
+\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{\texttt{qianpeng@student.unimelb.edu.au}}.
+ORCID 0009-0009-2486-2485.}\qquad
+\href{https://orcid.org/0009-0008-3096-1669}{Peiwei Wu}%
+\thanks{ORCID 0009-0008-3096-1669.}}
+\date{December 10, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the acyclic chromatic index of $K_{m,n}$ is at most
+$n+O((\log n)^3)$ for $1\le m\le n$. We enlarge a prime-order Latin square
+along an even interval of parallel transversals. Four boundary vertices
+meet every cycle in two original colors. Paths in an original color and a
+transversal label induce matchings on a smaller square. A random relabeling and a
+recoloring of one edge from each remaining cycle let us use that square
+recursively. We obtain $n+O(n^{117/250})$ colors for $K_n$. For fixed
+$t$ and complete $t$-partite graphs with parts of size $m$, the bound is
+\mbox{$(t-1)m+O_t(m^{117/250})$}. These bounds use symmetric
+affine colorings on blocks and a short-interval estimate for integers with a
+prime factor and a small cofactor coprime to a prescribed integer.
+\smallskip
+
+\noindent\emph{2020 Mathematics Subject Classification.} Primary 05C15.
+Secondary 05B15, 05D40, 11N25, 11N36.
+\end{abstract}
+
+\section{Introduction}
+An edge coloring is \emph{acyclic} if it is proper and the union of each pair
+of color classes is a forest. Write $a'(G)$ for the least number of colors
+in such a coloring of a finite simple graph $G$. In a regular graph of
+degree $\Delta\ge2$, a proper $\Delta$-coloring makes each class a perfect
+matching. Any two classes then form cycles, so at least $\Delta+1$ colors
+are necessary \cite[Corollary~1]{Guldan}. The conjecture of
+Fiam\v{c}\'{\i}k and, independently, Alon, Sudakov and Zaks asks whether
+$\Delta+2$ always suffice \cite{Fiamcik,ASZ}. We consider three dense
+families for which the degree is prescribed by the orders of the parts.
+
+For an odd prime $p$, Alon, McDiarmid and Reed colored the edges of $K_p$
+and $K_{p-1,p-1}$ by the sum of the endpoints modulo $p$ \cite{AMR}.
+On the full bipartite square two colors translate the row by a nonzero residue in two steps. Their union
+is one Hamilton cycle, which a single deleted row breaks. A perfect
+$1$-factorization has the same deletion property. Bryant, Maenhaut and
+Wanless constructed such factorizations at bipartite orders $p^2$
+\cite{BMW}. At full odd order $n\ge3$, Basavaraju, Chandran and Kummini
+proved the lower bound $n+2$ \cite{BCK}. Equality is known at $n=p$,
+$n=2p-1$ and $n=p^2$, with $p$ an odd prime and $p\ge5$ in the last
+construction \cite{BC,VS,VSA}. At an intervening order, a restriction still pays for the deleted
+vertices. We seek bounds in which that cost is small at every order.
+
+\begin{theorem}\label{thm:bip}
+Uniformly for integers $n\ge2$ and $1\le m\le n$,
+\[
+ a'(K_{m,n})\le a'(K_{n,n})\le n+O\bigl((\log n)^3\bigr).
+\]
+\end{theorem}
+
+We first enlarge a cyclic Latin square so that its new rows and columns
+form a square of roughly half the target order. A pair of old colors can
+split into several cycles. A winding count locates vertices at which to
+break all of them. For a pair consisting of an old color and a reused
+label, the exterior of the smaller square prescribes a matching on its
+boundary. Two independent vertex permutations control how often an edge
+of the smaller coloring can close a short path in these matchings. A
+permutation of its color labels then gives enough control of overlapping
+cycles to recolor all the selected edges.
+
+For the second construction the adjustable parameter is a number of
+blocks. Write $K_{t\times m}$ for the complete $t$-partite graph with all
+parts of size $m$. The following bounds specify the palette before any
+restriction to a smaller order.
+\begin{theorem}\label{thm:blocks}
+Let $p$ be prime and $k$ a positive integer.
+\begin{enumerate}
+\item If $p>k$ and $n=k(p-1)$, then $a'(K_{n,n})\le kp=n+k$.
+\item If also $k$ is odd, then $a'(K_{n})\le kp=n+k$.
+\item Let $t\ge2$ be an integer, $k$ odd, $\gcd(k,(2t)!)=1$, and $p>2tk$.
+For $m=2k(p-1)$,
+\[
+ a'(K_{t\times m})\le (2t-2)kp=(t-1)m+(2t-2)k .
+\]
+\end{enumerate}
+More generally, take $D$ factors from the standard $1$-factorization of
+$K_{s+1}$ with $s$ odd. Replace each vertex of their union by $k(p-1)$
+independent vertices and each edge by a complete bipartite graph. When
+$k$ is odd, $\gcd(k,(s+1)!)=1$ and $p>(s+1)k$, the resulting graph
+admits an acyclic edge coloring with $Dkp$ colors.
+\end{theorem}
+
+Bertrand's postulate already gives an additive $O(\sqrt n)$ in the
+first two bounds by choosing $p$ near $\sqrt n$ and rounding $k$.
+To save a power we need a product $kp$ just above the desired order.
+The large factor must be prime, and for cliques the small factor must
+be odd. A cofactor restriction of bounded modulus also suffices for
+the multipartite construction.
+
+\begin{theorem}\label{thm:power}
+Let $a=117/250$. For $n\ge2$ and for each fixed integer $t\ge2$,
+\[
+ a'(K_n)\le n+O(n^a),\qquad
+ a'(K_{t\times m})\le (t-1)m+O_t(m^a)\quad(m\ge1).
+\]
+\end{theorem}
+
+Embedding both clique and bipartite orders in the classical prime
+construction and applying Baker, Harman and Pintz
+\cite[Theorem~1]{BHP} gives the comparison exponent $0.525$. A more recent preprint of Li
+\cite[Theorem~3]{Li} gives a prime in $[x-x^{0.52-c},x]$ for some
+computable $c>0$ and all sufficiently large $x$. The
+classical prime-gap estimate under the Riemann hypothesis gives this
+embedding an error $O(\sqrt n\log n)$ \cite[Introduction]{LM}.
+Theorem~\ref{thm:power} crosses the square-root threshold by allowing
+composite block orders. The number-theoretic input for
+Theorem~\ref{thm:bip} is only the prime number theorem. For
+Theorem~\ref{thm:power} we give the sieve argument with its constants,
+using the sawtooth estimate of Laishram and Murty and Mertens' first
+theorem. All logarithms without a subscript are natural.
+
+\Needspace{11\baselineskip}
+\section{Parallel transversals and their boundary}\label{sec:boundary}
+Index the rows and columns of the square by $\F_p$ and put the field
+color $a+v$ on $(a,v)$. Fix an integer slope $b\ge1$ and a prime
+$p>b+1$. The entries $T_k=\set{(a,ba+k):a\in\F_p}$ meet each row,
+column and color once. For each selected $k$ add a row $x_k$ and a column
+$y_k$. At $(a,v)\in T_k$ replace its color by a new label $k$, and
+place its former color on both $(a,y_k)$ and $(x_k,v)$. All labels are
+disjoint from the field palette. The square on the new rows and columns
+is called the \emph{corner}. Before coloring it, every field color is a
+perfect matching and the coloring off the corner is proper.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.96cm,y=0.82cm,>=Stealth,
+ old/.style={circle,fill=white,draw=ink,inner sep=1.75pt},
+ extra/.style={circle,fill=ink,draw=ink,inner sep=2pt},
+ zero/.style={draw=fieldblue,thick,->,shorten >=2.2pt,shorten <=2.2pt},
+ diff/.style={draw=fieldrust,thick,dashed,->,shorten >=2.2pt,shorten <=2.2pt},
+ every node/.style={font=\small}]
+\begin{scope}
+\node at (1.3,2) {Before the switch};
+\node[old,label=left:$a_0$] (a) at (0,1) {};
+\node[old,label=right:$v_0$] (v) at (2.6,1) {};
+\node[old,label=left:$a_\delta$] (d) at (0,-0.6) {};
+\node[old,label=right:$v_\delta$] (f) at (2.6,-0.6) {};
+\draw[zero] (a) -- node[above] {$0$} (v);
+\draw[diff] (f) -- node[above] {$\delta$} (d);
+\end{scope}
+\begin{scope}[shift={(6,0)}]
+\node at (1.55,2) {After the switch};
+\node[old,label=left:$a_0$] (a) at (0,1) {};
+\node[old,label=right:$v_0$] (v) at (3.1,1) {};
+\node[old,label=left:$a_\delta$] (d) at (0,-0.6) {};
+\node[old,label=right:$v_\delta$] (f) at (3.1,-0.6) {};
+\node[extra,label=right:$y_k$] (cy) at (0.65,0.2) {};
+\node[extra,label=left:$x_k$] (rx) at (2.45,0.2) {};
+\draw[zero] (a) -- (cy); \draw[diff] (cy) -- (d);
+\draw[diff] (f) -- (rx); \draw[zero] (rx) -- (v);
+\end{scope}
+\end{tikzpicture}
+\caption{One transversal meets each of two field colors once. Following
+the solid edges forward and the dashed edges back exchanges the two
+successors. The new vertices mark the exchanged slots.}\label{fig:switch}
+\end{figure}
+
+We call the indices of the directed edges on the original Hamilton
+cycle its \emph{slots}. The two cut positions of a transversal can be
+read on this single circle, independently of how many other transversals
+are selected.
+
+\begin{proposition}[Boundary and winding]\label{prop:wind}
+For any selected set, each pair of field colors has total winding $b+1$
+in the coordinates below and hence at most $b+1$ cycles. For
+$I=\set{0,\ldots,r-1}$, $1\le r<p$, at most $4(b+1)$ new vertices
+meet every cycle of every field-color pair. At slope two, for even
+$r\ge2$ the four vertices $x_0,y_0,x_{r-1},y_{r-1}$ suffice. For odd
+$r\ge3$ it suffices to add $x_1,y_1$.
+\end{proposition}
+\begin{proof}
+Subtract $c/(b+1)$ from row coordinates and $bc/(b+1)$ from column
+coordinates. This preserves all transversal indices and takes a chosen
+color pair to $0,\delta$ with $\delta\ne0$. Direct the former color
+from rows to columns and the latter back to rows. Before any switch
+the walk goes from row $a$ to column $-a$ to row $a+\delta$. On its
+$2p$ slots, the edge leaving row $a$ has index $2(a/\delta)$ and the
+edge entering row $a$ has index $2(a/\delta)-1$. Here $2z$ for
+$z\in\F_p$ denotes its doubled representative modulo $2p$.
+
+The cut rows at $k$ are $a_0=-k/(b+1)$ and
+$a_\delta=(\delta-k)/(b+1)$. The incoming portions rejoin the two
+outgoing portions in the opposite order at $y_k,x_k$ respectively
+(Figure~\ref{fig:switch}). Thus, if $\tau$ exchanges the two cut slots
+for each selected $k$, the new successor is $z\mapsto\tau(z)+1$ on the
+original slots. Each slot cycle gives one graph cycle. Visiting the
+even cut slot passes through $y_k$, and visiting the odd one passes
+through $x_k$. The pairs of slots are disjoint.
+
+For even $b$, multiply slot coordinates by $b+1$ modulo $2p$.
+This is a bijection. The signed change from the even to the odd cut
+position is $1-b$ modulo $p$, and parity determines its lift to
+$\Z/(2p)$. An unchanged successor advances by $b+1$. A switched
+pair advances by $2$ and $2b$. The sum of positive advances is
+$2p(b+1)$, and every cycle contributes a positive multiple of $2p$.
+For odd $b$, project a slot $z$ to $(b+1)z/2$ in $\F_p$, keeping its
+original parity to distinguish the two sheets. The change between
+cut positions projects to $(1-b)/2$. The unchanged advance is
+$(b+1)/2$ and the two changed advances are $1$ and $b$. Over the
+$2p$ slots their sum is $p(b+1)$, and each cycle advances a positive
+multiple of $p$. In either representation, dividing by the
+circumference gives total winding $b+1$.
+
+\Needspace{5\baselineskip}
+At slope two, in the rescaled coordinates the pairs are
+$(E_k,E_k-1)$ with $E_k=-2(k/\delta)$. The successor is
+$z\mapsto\tau(z)+3$, with advances $2,3,4$. On an odd number of
+switches the sign of the original $2p$-cycle is reversed. The
+number of cycles is then even, so their positive windings summing
+to three must be $1$ and $2$.
+
+Now let $r$ be even. A slot cycle avoiding both endpoint pairs would
+survive unchanged on each of the odd intervals $[0,r-2]$ and
+$[1,r-1]$. The translation by $E_1-E_0$ conjugates the two
+permutations and preserves their lifted advances. There is a unique
+cycle of each winding, so this translation must fix the common
+cycle as a set. It has order $p$ and is even. A nonempty invariant
+set therefore contains an entire parity class and meets every cut
+pair, a contradiction. Translation gives the same assertion for
+any starting index. For odd $r\ge3$, a cycle avoiding the first
+pair survives on the even interval $[1,r-1]$, where it meets
+one of the two endpoint pairs.
+
+For a general slope let $w=b+1$. If $r\le2w$, mark every pair.
+A cycle missing all switches would survive on the original Hamilton
+cycle, which visits every slot. Otherwise mark the first and last
+$w$ pairs. A cycle missing these survives on every interval
+$[i,i+r-w-1]$, $0\le i\le w$, since only marked switches have
+been removed. Increasing an index by one translates both cut slots
+by the same nonzero even amount in the original coordinates.
+Translate the surviving cycle back to the first interval in all
+$w+1$ ways. That permutation has at most $w$ cycles, so two translates
+agree. Their difference generates all even translations since $w<p$.
+The original cycle again contains a whole parity class, contrary to
+its avoidance of the marked pairs.
+\end{proof}
+
+\section{Exterior paths and their first returns}\label{sec:returns}
+Use slope two from now on. We shall delete the old row and column zero
+and the four new boundary vertices for an even interval $I$. Before
+these deletions, following a field color $c$ and a label $\ell\in I$
+through the exterior determines which new column can be reached from
+each new row. Their endpoint map is the same for all $c$.
+
+The displaced entry of color $c$ on $T_k$ has row
+$a_k=(c-k)/3$ and column $v_k=(2c+k)/3$. Start at $x_k$, take the
+$c$-edge to $v_k$, and follow $T_\ell$ backwards to old row
+$(v_k-\ell)/2$. In the row coordinate $z=c-3a$, the new value is
+\[
+ g_\ell(k)=(3\ell-k)/2 .
+\]
+At an old row with $z\notin I$ the next field edge goes to $c-a$ and
+the next transversal edge leads to $(c-a-\ell)/2$, so that $z$ again
+changes by $g_\ell$. At a row with $z=j\in I$ the field edge goes to
+$y_j$. Write $\sigma_\ell$ for the first positive return of $g_\ell$
+to $I$. It permutes $I$. The exterior paths connect $x_k$ to
+$y_{\sigma_\ell(k)}$, and a cycle wholly on old vertices would give an
+orbit disjoint from $I$. On the interior $I^\circ=\set{1,\ldots,r-2}$,
+let $S_\ell$ be the matching of return pairs with both coordinates
+in $I^\circ$. Deleting the old zero vertices can only shorten paths,
+so the surviving connections form a submatching of $S_\ell$.
+
+\begin{lemma}[An integer lift of the return map]\label{lem:return}
+Let $p>3$ be prime, $r=p-d$, and $1\le d<p/16$. For each $\ell\in I$
+every orbit of $g_\ell$ meets $I$. Every first return has time at most
+\[
+ T_1=2,\qquad T_d=\max\{2,3+\lfloor\log_2(d-1)\rfloor\}\quad(d\ge2).
+\]
+Each interior pair belongs to at most $T_d$ of the matchings $S_\ell$.
+\end{lemma}
+\begin{proof}
+Read an orbit backwards using $h_\ell(z)=3\ell-2z$. Lift successive
+outside points to the ordinary integer interval $[r,p-1]$. For two
+successive points the integer $z_{i+1}+2z_i$ is congruent to $3\ell$
+and lies in an interval of width $3(d-1)<p$. It has the same value
+for every such pair. Consecutive differences along an outside run are
+therefore multiplied by $-2$. A whole orbit in this interval would
+give a periodic sequence of differences with this multiplier. All
+would be zero, while the only fixed point is $\ell\in I$.
+
+For a return of length $a\ge3$, the $a-1$ intermediate points give
+$a-2$ differences, the first a nonzero integer. The last has absolute
+value at least $2^{a-3}$ and at most $d-1$. This gives the stated
+bound and rules out $a\ge3$ when $d=1$. If the return takes $k$ to
+$j$, the identity $h_\ell^a(j)=k$ gives
+\[
+ \bigl((-2)^a-1\bigr)\ell=(-2)^a j-k \pmod p.
+\]
+For $d\ge2$ we have $2^{T_d}\le8(d-1)$, and for $d=1$ we have
+$2^{T_d}=4$. In both cases $2^{T_d}+1<p$. Each possible length thus
+determines at most one label. When $j=k$ the equation forces $\ell=k$,
+which indeed has return time one.
+\end{proof}
+
+\begin{remark}[A corner near twice a prime]\label{rem:affine}
+There is a direct partial coloring of the corner. At $(x_k,y_j)$
+use the label $\ell=(k+2j+1)/3$ in $\F_p$ wherever $\ell\in I$.
+After an exterior return from $k$ to $j=\sigma_\ell(k)$, an
+$\ell$-edge back to $x_{k'}$ satisfies
+$g_\ell^{-1}(j)=3\ell-2j=k'+1$. Since $k'\in I^\circ$, its successor
+$k'+1$ is in $I$. The first-return property forces this predecessor
+of $j$ to be $k$. The row index strictly decreases by one as an
+ordinary integer, so these transitions cannot form a cycle.
+Two labels within the corner translate the row by a nonzero residue
+in two steps on the full affine square. Restriction to the interior
+breaks each such orbit. One can consequently use the same formula
+at \emph{every} cell by treating the $p-r$ symbols outside $I$ as
+private. For even $r$ with every $g_\ell$-orbit meeting $I$, the
+field-color pairs are broken by Proposition~\ref{prop:wind}. Pairs
+of labels on the old square are broken by deletion of row zero. A private corner edge meets a field edge only
+at a new vertex, and the latter leads to an old vertex with no private
+edge. Thus at $N=p+r-3$ the palette has size $2p=N+3+(p-r)$.
+In particular this gives a constant excess for fixed odd $p-r$ and
+large $p$.
+\end{remark}
+
+\section{Repairing a coloring against prescribed matchings}\label{sec:repair}
+Let $X,Y$ each have size $m$. Suppose a proper acyclic coloring $\phi$
+of $K_{m,m}$ uses a palette of $q$ source colors, allowing empty
+classes, where $m+2\le q\le2m$. For any $1\le r\le q$ the exterior specifies $r$ partial
+matchings $S_0,\ldots,S_{r-1}$ from $X$ to $Y$. The application has
+$r=m+2$. Their multiplicity is
+\[
+ \mu=\max\bigl(1,\max_{x,y}|\set{\ell:xy\in S_\ell}|\bigr).
+\]
+We first apply independent uniform row and column permutations
+$\alpha,\beta$ to $\phi$, writing $M_c$ for the image of source class
+$c$. Next assign the sources bijectively to labels $0,\ldots,q-1$
+by an independent uniform $\gamma$. For $\ell=\gamma(c)<r$,
+take one uniformly chosen \emph{corner} edge on every cycle of
+$M_c\cup S_\ell$, independently for different cycles and sources
+given the permutations. The union here keeps parallel edges distinct,
+so a doubled edge has one mandatory choice. Write $H_c$ for these
+edges, call them \emph{hits}, and put $H=\bigcup_c H_c$. When
+$\gamma(c)\ge r$ let $H_c$ be empty.
+
+A mixed cycle alternates between hits and edges of a single retained
+matching $M_c\setminus H_c$. Call it \emph{eligible} if its hits have
+pairwise distinct source colors. For $e\in H$, let $X_j(e)$ count
+eligible simple mixed cycles of length $2j$ through $e$, summed over
+all retained colors. Set $X_j(e)=0$ for $e\notin H$.
+
+\Needspace{9\baselineskip}
+\begin{proposition}[Corner repair]\label{prop:repair}
+Uniformly over the input coloring and matchings, with probability
+$1-o(1)$ as $m\to\infty$,
+\[
+ \max_c |H_c|\le D,\qquad \Delta(H)\le B,\qquad
+ X_j(e)\le B^{j-1}\quad(e\in H,\ j\ge2),
+\]
+where $D=\lceil8\log_2(2m)\rceil$ and
+$B=O(\mu\log m+(\log m)^2)$ with an absolute constant.
+The hits meet every cycle in each assigned overlay. They admit a
+proper acyclic recoloring on top of the retained corner with
+$\lceil8B\rceil$ private colors, in which hits of any one source
+have distinct colors.
+\end{proposition}
+
+\Needspace{7\baselineskip}
+In the affine corner $\phi(u,v)=u+2v\bmod Q$, with $m=r-2$ large
+and $r\le Q<2r$ prime, the 25 cells of $\{3,6,9,12,15\}^2$ become
+forced hits if the vertex maps fix these rows and columns and each of
+the thirteen source sums $s$ receives label $s/3$, since
+$g_{s/3}(u)=v$ there.
+These prescriptions have probability $1/((m)_5^2(Q)_{13})\ge(2r)^{-23}$,
+too large for a bound $(C(\log r)^b/r)^{25}$ on every prescribed set.
+At exterior prime $101$, $r=50$, $Q=53$, with identity vertex maps,
+the same label assignments and source 11 private, the successive cells
+$(5,5),(1,5),(1,4),(3,4),(3,3),(5,3)$ alternate hit sources
+$15,9,9$ with retained color 11, so separating the two hits of source
+9 prevents this cycle from becoming bichromatic.
+Here $(s)_j=s(s-1)\cdots(s-j+1)$, and the interior coordinates
+start at one. The affine base is acyclic because two colors on the
+full $Q$-square translate a row nontrivially and a row is missing.
+
+\subsection{The two vertex permutations}
+For an edge $e\in M_c$ let $p_{c,\ell}(e)=1/L$ if $e$ belongs to an
+overlay cycle with $L$ corner edges, and zero otherwise, also when
+$\ell\ge r$. Given the vertex permutations, its marginal hit
+probability is $\bar p(e)=q^{-1}\sum_{\ell=0}^{q-1}p_{c,\ell}(e)$.
+We seek vertex permutations satisfying the simultaneous estimates
+\begin{equation}\label{eq:stageone}
+ \max_{c,\ell} Z(M_c\cup S_\ell)\le D,\qquad
+ q\max_e\bar p(e)\le A,\qquad A=1300\mu t,\quad t=\lceil8\log m\rceil ,
+\end{equation}
+where $Z$ counts cycles. For the first assertion, extend each matching
+to a perfect one, extending the source \emph{before} taking its
+random image. A single source extension $\pi:X\to Y$ is a uniform
+bijection. Relative to a fixed perfect exterior extension its cycle
+count has the law of the cycle count $Z_m$ of a uniform permutation.
+Inserting a new point as a singleton or after one of the existing
+points gives
+\[
+ \E z^{Z_m}=\prod_{i=1}^m\left(1+\frac{z-1}{i}\right),\qquad
+ \E 2^{Z_m}=m+1 .
+\]
+All partial cycles persist with their lengths. The probability of a
+failure in the first assertion is at most $qr(m+1)2^{-D}=o(1)$.
+
+For the second assertion, keep all exterior matchings partial. Fix one
+source extension, a row $u$, and condition on $\pi(u)=v$. Write
+$w_\ell$ for the reciprocal cycle length in corner edges at $uv$ in
+$\pi\cup S_\ell$, or zero for a path. The same permutation is used in
+\emph{all} these overlays. We estimate the upper tail of their sum.
+
+\begin{lemma}[Conditional path closure]\label{lem:path}
+Suppose an exposure has specified $s$ entries of $\pi$, including
+$uv$, and the unexposed part is uniform. For at most $\mu s$ labels
+the exposed edges already complete the root cycle at $uv$. For each
+other label and any integer $L\ge1$ with $s+L\le m$, the conditional
+probability of a root cycle with at most $L$ corner edges is at most
+\[
+ \frac{L}{m-s-L+1}.
+\]
+On success the cycle and its length can be certified with at most $L$
+new entries and the unexposed entries are still a uniform completion
+given this transcript.
+\end{lemma}
+\begin{proof}
+A completed root cycle uses $S_\ell(u)$ at one of the $s$ exposed
+columns, with at most $\mu$ labels per column. Otherwise the component
+of $uv$ in the exposed matching and $S_\ell$ is a path. A missing
+terminal exterior edge prevents closure. If both terminal edges are
+exterior, the ends are an unmatched row and an unmatched column.
+
+Query the partner of that row. Exactly one available column closes
+the path. Any other answer extends it, possibly by previously exposed
+edges, or makes closure impossible. Every new query on a successful
+branch belongs to the final cycle, so $L$ queries suffice. Each has at
+least $m-s-L+1$ available answers. Summing their conditional closing
+probabilities proves the bound. The stopping rule uses only reported
+entries, so a successful transcript leaves a uniform completion.
+\end{proof}
+
+\begin{lemma}[Sorted cycle lengths]\label{lem:bins}
+Uniformly in $u,v$, for all sufficiently large $m$,
+\[
+ \Prob\left(\sum_{\ell<r} w_\ell>1300\mu t\,\middle|\,\pi(u)=v\right)
+ \le4^{-t}.
+\]
+\end{lemma}
+\begin{proof}
+Use dyadic endpoints $L_b=2^b$, $0\le b<K$, through the largest
+power at most $m/(4t)$. Thus $1\le K\le t$ eventually. Bin $b$
+contains lengths in $(L_b/2,L_b]$. Longer cycles contribute in total
+at most $r/L_{K-1}\le16t$. Let $w_\ell^*$ agree with $w_\ell$ on
+the selected bins and be zero elsewhere. We claim that its elementary
+symmetric function of degree $t$ satisfies
+\begin{equation}\label{eq:symmetric}
+ \E e_t(w^*)\le (320\mu)^t .
+\end{equation}
+All expectations in this proof condition on the root entry.
+
+Expand $e_t$ over sets of distinct labels. Fix the numbers $n_b$ of
+chosen labels in the bins, with $\sum_b n_b=t$. Process bins in
+increasing order and order labels within a bin for the moment.
+Let $h_b=\sum_{a<b}2^{a-b}n_a$. If $i$ labels in bin $b$ have been
+processed successfully then at most $s=1+L_b(h_b+i)$ entries have
+been exposed. For the next success, $s+L_b\le1+tL_{K-1}\le m/2$
+for large $m$. Given the transcript, sum the expected weighted
+contribution over choices of the next distinct label. Its weight on
+success is at most $2/L_b$. Fully exposed roots and
+Lemma~\ref{lem:path} give the bound
+\[
+ \frac{2}{L_b}\left(\mu s+\frac{2rL_b}{m}\right)
+ \le 10\mu(1+h_b+i).
+\]
+Exploring to the upper endpoint certifies the actual length on every
+successful branch. Each branch conditions only on its own queries.
+
+Iterating the conditional bound, then dividing by $\prod_b n_b!$,
+bounds the contribution of this histogram by
+\[
+ (10\mu)^t\prod_{b:n_b>0}\binom{n_b+\lceil h_b\rceil}{n_b}
+ \le (80\mu)^t .
+\]
+Indeed $\sum_b h_b\le t$ by summing a geometric series, and rounding
+up on the nonempty bins adds at most $t$. Bounding each binomial by
+two to the power of its upper argument gives the displayed inequality.
+There are $\binom{K+t-1}{t}\le4^t$ histograms, proving
+\eqref{eq:symmetric}.
+
+Put $S=\sum_\ell w_\ell^*$. When $S\ge t$, summing over ordered
+distinct selections gives $t!e_t(w^*)\ge(S-t)^t$, since removal of
+one label costs at most one unit of weight. If $S>(1+1280\mu)t$,
+then $e_t(w^*)>(1280\mu)^t$ by $t!\le t^t$. Markov's inequality
+and \eqref{eq:symmetric} bound this probability by $4^{-t}$.
+Restoring the tail costs at most $16t$, and $\mu\ge1$.
+\end{proof}
+
+Cycles of $M_c\cup S_\ell$ keep their lengths in $\pi\cup S_\ell$.
+Averaging over $v$ and summing over the $qm$ source-row pairs costs at
+most $qm4^{-t}=o(1)$. This proves \eqref{eq:stageone}. In particular
+$|H_c|\le D$ for every label assignment.
+
+\subsection{Label assignment and the closing edge}
+Fix vertex permutations satisfying \eqref{eq:stageone}. To expose a
+source is to reveal its label and all of its hits. After any history
+with $h$ exposed sources, an unexposed source is assigned uniformly
+to the unused labels. Given this assignment its roots are chosen
+independently of the history. Consequently a specified edge of an
+unexposed source has conditional hit probability at most
+\begin{equation}\label{eq:marginal}
+ \frac{q\bar p(e)}{q-h}\le\frac{2A}{m}\qquad(h\le q/2).
+\end{equation}
+More explicitly, for $k$ edges $e_i$ of distinct sources $c_i$ the
+joint probability is
+\[
+ \frac{1}{(q)_k}\sum_{\ell_1,\ldots,\ell_k\ {\rm distinct}}
+       \prod_{i=1}^k p_{c_i,\ell_i}(e_i)
+ \le \frac{q^k}{(q)_k}\prod_{i=1}^k\bar p(e_i).
+\]
+This follows by first conditioning on the injective assignment, then
+extending the nonnegative sum to all label tuples.
+
+At a vertex all incident sources are distinct. For sufficiently large
+$m$ its hit degree $d_H$ therefore satisfies
+$\E(d_H)_t\le(m)_t(2A/m)^t\le(2A)^t$. If $d_H>t+8A$ then
+$(d_H)_t>(8A)^t$. The probability that any degree exceeds $t+8A$
+is at most $2m4^{-t}$.
+
+For a short mixed cycle, choosing the retained color seems at first to
+cost $q$, even though each step along its matching is forced. We recover
+this factor at the close. If the closing hit belongs to a source exposed
+on an earlier cycle, we can choose it first, and its column determines
+the retained color. A source learned while tracing the current cycle
+cannot be used this way, since the trace already depends on that color.
+Eligibility ensures that a closing source unknown at the start is
+still unknown at the closing query.
+
+Fix an anchor $e=u_1v_1$ with $u_1\in X$, and expose its source.
+A missing anchor contributes zero. For $2\le j\le J=\lceil\log_2 q\rceil$
+consider the moment of order $t_j=\lceil8\log m/(j-1)\rceil$. A term
+in its expansion consists of an ordered tuple of $t_j$ cycles starting
+with the oriented anchor, repetitions allowed. Each cycle uses $j-1$
+further hits. Along any branch it suffices to expose at most
+\[
+ h_* = 1+(j-1)t_j \le 1+8\log m+j-1 \le q/2
+\]
+sources, the last inequality holding for all sufficiently large $m$.
+Write a cycle as
+\[
+ u_1v_1,\ v_1u_2,\ u_2v_2,\ \ldots,\ v_{j-1}u_j,\ u_jv_j,\ v_ju_1 .
+\]
+Use the \emph{entire original} matching $M$ of the crossing color as
+a superset of its retained edges. Testing these crossings then requires
+no exposure. Given $M$ and the preceding column, the next row is fixed.
+At that row the already exposed sources supply at most $h_*$ hits.
+At most $m$ other edges are candidates, each with conditional chance
+at most $2A/m$. Thus one intermediate hit step has expected total
+branch count at most $h_*+2A$, uniformly over the successful prefix.
+
+If the source of $u_jv_j$ is known at the start of this cycle, choose
+that edge first among at most $h_*D$ known hits. Its column $v_j$
+determines the crossing color as $\phi^{\alpha,\beta}(u_1,v_j)$.
+Trace the $j-2$ intermediate hit steps, and check the final row.
+The expected count is at most $h_*D(h_*+2A)^{j-2}$.
+
+If the closing source is unknown at the start, choose the crossing color in
+at most $q$ ways. Trace the same intermediate steps. The last column
+$v_{j-1}$ and $M$ determine $u_j$, and $u_1,M$ determine $v_j$.
+Discard candidates with repeated hit sources before querying the
+specified closing edge. Its source remains unexposed on every
+surviving branch, so \eqref{eq:marginal} bounds its probability of
+selection. This contributes at most $4A(h_*+2A)^{j-2}$, since
+$q\le2m$. In a rectangle there are no intermediate steps. Its two
+opposite hits must have different sources, as otherwise the original
+coloring already had a bichromatic rectangle.
+
+To justify using this count for tuples, condition only on the queries
+along one prefix. Linearity of expectation sums over different next
+choices without revealing their answers on that prefix. After a cycle
+has been specified and its last query answered, the unused labels
+and the unqueried roots have exactly the conditional law used in
+\eqref{eq:marginal}. The bound for the number of next cycles is
+uniform in this history. Applying it backwards, starting at the last
+tuple position, proves
+\begin{equation}\label{eq:trace}
+ \E X_j(e)^{t_j}\le
+ \left[(h_*D+4A)(h_*+2A)^{j-2}\right]^{t_j}.
+\end{equation}
+This includes tuples sharing hits or crossing colors and tuples that
+use distinct edges of a previously exposed source. Requiring distinct
+vertices within a cycle can only reduce the count.
+
+Put $h_0=2+t+J$ and $R=\max\{h_0D+4A,h_0+2A,1\}$. Markov's
+inequality in \eqref{eq:trace} gives
+\[
+ \Prob\{X_j(e)>(4R)^{j-1}\}
+ \le 4^{-(j-1)t_j}\le m^{-8\log4}.
+\]
+Summing over $m^2 J$ choices costs $o(1)$. For $j>J$ even the
+unrestricted count is at most $q\Delta(H)^{j-1}$ by choosing $M$
+and at most $j-1$ further hits. Since $q\le2^{j-1}$, a simultaneous
+bound for all lengths and degrees is
+\begin{equation}\label{eq:B}
+ B=\left\lceil\max\{4R,\,2(t+8A),\,D\}\right\rceil
+   =O\bigl(\mu\log m+(\log m)^2\bigr).
+\end{equation}
+
+\subsection{Counting fresh colorings}
+The following form of the backward counting argument of Rosenfeld
+\cite{Rosenfeld} makes the cost of source separation explicit.
+\begin{lemma}\label{lem:fresh}
+Suppose $\Delta(H)\le B$, $|H_c|\le D\le B$, $B\ge1$, and
+$X_j(e)\le B^{j-1}$ for all $j\ge2$ and $e\in H$. Then
+$F=\lceil8B\rceil$ fresh colors suffice as in
+Proposition~\ref{prop:repair}.
+\end{lemma}
+\begin{proof}
+Require distinct colors on every pair of hits of a common source.
+For $U\subseteq H$ let $g(U)$ count its fresh colorings satisfying
+these conflicts, properness and acyclicity on top of the fixed retained
+edges. We prove $g(U)\ge T g(U\setminus\{e\})$ for all $e\in U$ by
+induction on $|U|$, with $T=2B$ and $g(\varnothing)=1$.
+
+Give $e$ any of its $F$ colors in an extension of a valid coloring
+on $U\setminus\{e\}$. For a fixed obstruction, suppose erasing a
+prescribed set $S\subseteq U$ of $s$ hits including $e$ lets us recover
+their colors from the surviving coloring and the obstruction. This
+bounds the number of such extensions by $g(U\setminus S)$, at most
+$g(U\setminus\{e\})/T^{s-1}$ by successive applications of the
+induction hypothesis. Validity survives these deletions.
+
+At most $2B+D-1\le3B$ choices per coloring violate adjacency or a
+source conflict at $e$. In the remaining extensions every bichromatic
+mixed cycle is eligible. On a specified mixed $2j$-cycle keep one
+other hit, chosen by a fixed ordering, and erase the other $j-1$ hits.
+They all take the kept color, and there are at most $B^{j-1}$
+such cycles through $e$. For a cycle using two fresh colors, orient
+$e$ once. At most $2j-2$ further steps have a choice of at most $B$,
+since the last edge closes to the known start. Keep two specified
+consecutive edges other than $e$ and erase the other $2j-2$ edges.
+Their colors are determined by alternation. All cycles in this
+bipartite corner have even length. Hence in units of
+$g(U\setminus\{e\})$ the total rejected count is at most
+\[
+ 3B+B\sum_{j\ge2}(B/T)^{j-2}
+       +B\sum_{j\ge2}(B/T)^{2j-3}
+ =3B+2B+\tfrac23B .
+\]
+Subtracting from $F$ leaves more than $2B$. This proves the induction
+and hence the lemma.
+\end{proof}
+The lemma and \eqref{eq:stageone}--\eqref{eq:B} complete the proof of
+Proposition~\ref{prop:repair}.
+
+\section{Assembly of the bipartite coloring}\label{sec:assembly}
+\begin{proof}[Proof of Theorem~\ref{thm:bip}]
+Take $N=n$ if $n$ is even and $N=n+1$ otherwise. Write $W=N+3$.
+For large $n$ the prime number theorem supplies a prime
+\[
+ \tfrac{101}{200}W\le p\le\tfrac{51}{100}W .
+\]
+Indeed the interval contains $(1/200+o(1))W/\log W$ primes. Set
+$r=W-p$, $d=p-r$ and $m=r-2$. Then $r$ is even,
+$49/51\le r/p\le99/101$, $1\le d<p/16$ and $m\le0.6n$ for all
+large $n$. In particular $m$ tends to infinity with $n$. By
+Lemma~\ref{lem:return} the exterior matchings have
+$\mu=O(\log m)$, and \eqref{eq:B} costs $O((\log m)^2)$ fresh colors.
+
+Let $f(s)=\max\{2,a'(K_{s,s})-s\}$. Take an optimal $m$-square
+coloring and add empty classes to give $q=m+f(m)\ge m+2=r$.
+For large $m$ a prime $m<P<2m$ exists. On the full $P$-square two
+sum colors have a Hamilton cycle, so the restriction to $m$ rows and
+columns is acyclic. It follows that $q\le2m$. We may therefore
+apply Proposition~\ref{prop:repair} to the optimal smaller coloring.
+
+Perform the slope-two prolongation. Delete the old zero vertices and
+$x_0,y_0,x_{r-1},y_{r-1}$. Both sides have size $p-1+m=N$.
+Put the repaired coloring in the corner. Its labels in $I$ are
+\emph{reused}, while its other labels and all fresh colors are \emph{private}.
+Field colors have no corner edges, and the exterior occurrences of
+a reused label have only old endpoints. Properness follows on joining
+the two pieces. We check every type of pair.
+
+\smallskip
+\noindent\emph{Two field colors.}
+The four deleted new vertices meet all their cycles by
+Proposition~\ref{prop:wind}.
+\emph{A field color and a reused label $\ell$.}
+An exterior-only cycle is excluded by Lemma~\ref{lem:return}.
+Any cycle meeting the corner alternates its corner edges with complete
+exterior paths. Contract the latter to a submatching of $S_\ell$.
+A cycle would survive in the overlay with the retained part of
+$M_{\gamma^{-1}(\ell)}$, but one corner edge was removed from every
+such overlay cycle, including every doubled edge.
+\emph{A field color and a private color.}
+The field edge incident to either endpoint of a private edge leads
+to an old vertex, where there is no private edge to continue the cycle.
+
+\smallskip
+\noindent\emph{Two reused labels.}
+Their edges split into disjoint systems on the old square and in the
+corner. In the old square, traversing one transversal forward and
+the other backwards translates the row by a nonzero residue. Deleting
+row zero breaks its unique orbit. The corner is acyclic by repair.
+\emph{A reused and a private color.}
+Any cycle would lie in the repaired corner since the reused edges
+on the old square have no new endpoints.
+\emph{Two private colors.}
+Both are confined to that same acyclic corner.
+
+\smallskip
+There are $p$ field colors, $q$ corner labels including the $r$
+reused ones, and $F=O((\log m)^2)$ fresh colors. Since
+$p+q+F=N+1+f(m)+F$, restricting to $n$ rows and columns gives
+\[
+ f(n)\le f(m)+2+C(\log n)^2,\qquad m\le0.6n
+\]
+above an absolute threshold. The recursion reaches the finite base
+range in $O(\log n)$ steps, each costing at most $2+C(\log n)^2$.
+In the base range one color per edge gives a finite maximum excess.
+Increasing the absolute constant covers all $n\ge2$.
+Restriction to any $m'\le n$ rows proves the unbalanced assertion.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\section{Affine colorings on cyclic blocks}\label{sec:blocks}
+Identifying the two sides of a bipartite coloring requires symmetry
+in the endpoints. Interchanging the coordinates of a slope-two
+transversal gives a line of slope $1/2$, different from $2$ for
+$p>3$. Even if the edges between two halves of a clique have been
+colored acyclically, two matching edges between the halves and a
+monochromatic pair inside the halves can make an alternating square.
+We use a reflection on the blocks to obtain symmetry. Its two-step
+action returns to a given block with a nonzero additive displacement
+in the prime field.
+
+\begin{lemma}[Weights on cyclic groups]\label{lem:weights}
+If $p>k$, there is a function $w_k:\Z/k\to\F_p^\times$ whose sum
+on every coset of every nontrivial subgroup is zero. For odd $k$
+one can take $w_k(-i)=w_k(i)$.
+\end{lemma}
+\begin{proof}
+For each prime power $q^e\Vert k$, choose a representative of every
+residue modulo $q^{e-1}$ in $\Z/q^e$. Give the representatives weight
+$1-q$ and all other elements weight $1$. Each fiber of the reduction
+modulo $q^{e-1}$ has zero sum. For odd $q$, choose the consecutive
+representatives centered at zero, making the weight even.
+Under the Chinese remainder isomorphism take the product of the
+coordinate weights. It never vanishes since $p>k$. A subgroup of
+prime order $q$ varies only the $q$-coordinate, over precisely such
+a fiber. Every nontrivial subgroup contains one of prime order and
+is partitioned by its cosets. For $k=1$ take the constant function $1$.
+\end{proof}
+
+\subsection{The bipartite and symmetric rules}
+Give each block $i\in\Z/k$ the fiber $\F_p^\times$ and choose distinct
+$D_r\in\F_p$ for $r\in\Z/k$, for instance the ordinary representatives
+$0,\ldots,k-1$. We temporarily restore the zero in each fiber when
+computing an orbit.
+
+In the bipartite case color $(i,x)(j,y)$ by $(r,c)$ determined by
+\begin{equation}\label{eq:block-bip}
+ r=j-i,\qquad y=x+w_k(i)c+D_r .
+\end{equation}
+Given a vertex and a color the other block and coordinate are unique
+from either side. For equal block labels $r$ and distinct $c,c'$,
+two steps translate the row coordinate by $w_k(i)(c-c')\ne0$.
+For different block labels $r,v$, two steps move from $i$ to
+$i'=i+r-v$ and add
+$w_k(i)c-w_k(i')c'+D_r-D_v$ to the coordinate. The block orbit is
+a coset of $\langle r-v\rangle$ of length $L\le k$. The two sums of
+weights vanish by Lemma~\ref{lem:weights}. One circuit adds
+$L(D_r-D_v)\ne0$ in $\F_p$. In both cases iteration visits the
+deleted zero at the starting block. A cycle on the restricted
+fibers would follow that entire two-step orbit. This proves the first
+part of Theorem~\ref{thm:blocks}.
+
+For the clique, take $k$ odd, use the even weight, and for distinct
+vertices use
+\begin{equation}\label{eq:block-clique}
+ r=(i+j)/2,\qquad x+y=w_k(i-r)c+D_r .
+\end{equation}
+The block equation is in $\Z/k$, where doubling is invertible
+(including the trivial group). Since $j-r=-(i-r)$, the color is
+symmetric. On full fibers the move is the involution
+\[
+ (i,x)\longmapsto(2r-i,\,-x+w_k(i-r)c+D_r).
+\]
+The actual color class omits fixed-point loops and edges incident to
+zeros, and is a matching. For equal $r$, distinct field labels translate
+by $w_k(i-r)(c'-c)\ne0$. For $r\ne v$ the composite adds $2(v-r)$
+to the block. Around the block orbit, the arguments $i-r$ and
+$2r-i-v$ each range once over a coset of $\langle2(v-r)\rangle$.
+Thus the two coefficient sums vanish separately and the net
+translation is $L(D_v-D_r)\ne0$, where $L$ is the block period.
+Deleting the zeros breaks every orbit as before. This proves the
+second part of the theorem.
+
+\subsection{Blowing up unions of perfect matchings}
+Index $K_{s+1}$ by $\Z/s\cup\{\infty\}$, with $s$ odd. In factor
+$F_r$ pair $i$ with $2r-i$ for $i\ne r$, and pair $r$ with $\infty$.
+We use $F_r(i)$ also for the partner of $i$. Every finite pair has a
+unique midpoint, so these factors partition the edges. For $p>s+1$,
+put the same weight $W_r(i)$ at both ends of a factor edge, given by
+\[
+ W_r(i)=
+ \begin{cases}
+ w_s(i-r),&i\ne r,\infty,\\
+ w_s(0)/2,&i=r\text{ or }i=\infty.
+ \end{cases}
+\]
+The division by two accounts for making a fixed point of a reflection
+into a genuine matching edge.
+
+\begin{lemma}\label{lem:base}
+On every alternating component of $F_r\cup F_v$, $r\ne v$, the
+weights of the edges of $F_r$ sum to zero, and so do those of $F_v$.
+Each edge is counted once in its own sum.
+\end{lemma}
+\begin{proof}
+First use the finite reflections $i\mapsto2r-i$ and $i\mapsto2v-i$,
+retaining their fixed points. The two-step orbits are cosets of
+$H=\langle2(v-r)\rangle$. Since $s$ is odd, $v-r\in H$.
+The two reflections induce the same involution on $(\Z/s)/H$,
+with just one fixed coset, $r+H$, since this quotient also has odd
+order. Other cosets occur in pairs. On a pair, every edge of a
+given factor is counted once from one chosen coset. The sum is the
+sum of $w_s$ on a translate of $H$, hence zero for each factor.
+
+On $r+H$, the two-step action is transitive. Removing the loops
+leaves a connected path with ends $r,v$. In the zero sum for either
+reflection its nonloop edges were counted twice and its loop once.
+Closing the path through $\infty$ replaces that loop contribution
+by one edge of half its weight in the sum over distinct edges.
+Both sums are consequently zero on the resulting cycle.
+\end{proof}
+
+Retain any $D$ factors. To blow up each base vertex by $k(p-1)$,
+first give it $k$ indices $b\in\Z/k$. The factor labeled $(r,h)$,
+$h\in\Z/k$, pairs $(i,b)$ with $(F_r(i),h-b)$. These are disjoint
+perfect matchings on the blown-up base edges as $(r,h)$ varies. Give
+the edge the weight
+\[
+ U_{r,h}(i,b)=W_r(i)\,w_k(b-h/2).
+\]
+It agrees at both ends by evenness. Finally give each $(i,b)$ the
+nonzero prime fiber. For an edge of matching $(r,h)$ use the color
+$(r,h,c)$ specified by
+\[
+ x+y=U_{r,h}(i,b)c+D_{r,h},
+\]
+where the $Dk$ constants $D_{r,h}$ are distinct in $\F_p$.
+There are enough constants since $p>(s+1)k$. All coefficients
+are nonzero, so each edge gets a unique color and each color is
+a matching.
+
+For two different labels $(r,h),(v,j)$, a two-step move applies
+$F_vF_r$ to $i$ and adds $j-h$ to $b$. For each of the two colors
+we calculate the sum of its coefficients over a full two-step
+period. If $r=v$, the base returns after two steps and $h\ne j$, so
+the $w_k$-sum vanishes on the nontrivial orbit, also when evaluated
+after the first reflection. If $r\ne v$ and $h=j$, the fiber index
+is constant at each fixed parity of the walk. Over the base orbit
+each factor traverses all its edges on that alternating component
+once, so Lemma~\ref{lem:base} gives zero for both coefficient sums.
+If both indices differ, the base period is at most $(s+1)/2$
+and the index period divides $k$. The periods are coprime by
+$\gcd(k,(s+1)!)=1$. The joint orbit runs through the full product of
+the two orbits. Each coefficient sum factors into the corresponding
+base and index sums, also for the second color evaluated after the
+first move. Both sums vanish.
+
+It follows that each full circuit of length $L$ in two-steps
+translates the field by $L(D_{v,j}-D_{r,h})\ne0$, since
+$1\le L\le(s+1)k<p$. With identical block labels and distinct field
+labels, the translation is the nonzero weight times their difference.
+The deleted zero again meets every possible two-colored cycle.
+This gives $Dkp$ colors for the asserted blow-up. For $s+1=2t$ omit
+one perfect matching. Its $t$ pairs become independent parts of
+size $2k(p-1)$, and every edge between different parts is present.
+Here $D=2t-2$, which completes Theorem~\ref{thm:blocks}.
+
+\begin{corollary}\label{cor:sqrt}
+For all $n\ge2$, both $a'(K_n)$ and $a'(K_{n,n})$ are at most
+$n+O(\sqrt n)$.
+\end{corollary}
+\begin{proof}
+Put $y=\lceil\sqrt n\rceil+4$ and use Bertrand's postulate to take
+a prime $y<p<2y$. Let $k$ be the least positive odd integer at least
+$n/(p-1)$. Then $k<n/(p-1)+2<p$, $k(p-1)\ge n$, and
+$kp<n+2(p-1)+k=n+O(\sqrt n)$. Restrict either block construction.
+\end{proof}
+
+\section{A short interval with a coprime cofactor}\label{sec:sieve}
+If $kp$ lies close enough above $n$ and $k$ is small, the deletion
+of one zero from each block still leaves $k(p-1)\ge n$. A prime in
+the interval is more than is required. We count the logarithmic
+mass of large prime factors there, and bound the part contributed
+by products whose two factors are both of intermediate size.
+Laishram and Murty \cite[Lemma~2.5]{LM} count prime entries with
+small cofactors in intervals of length $x^{(1-\lambda)/2}$ for
+$1/33<\lambda<1/29$. We keep a coprimality condition in the floor
+sums and use a different sieve level on either side of $\sqrt x$.
+
+\begin{lemma}\label{lem:sieve}
+Let $a=117/250$ and let $M$ be a fixed positive integer. For all
+sufficiently large real $x$, there are a prime $p$ and an integer
+$k$ such that
+\[
+ x<kp\le x+x^a,\qquad 1\le k\le x^a,\qquad (k,M)=1 .
+\]
+\end{lemma}
+\begin{proof}
+Set $h=x^a$ and $\rho=\varphi(M)/M$. By periodicity the sum of
+$\log n$ over $x<n\le x+h$ with $(n,M)=1$ is
+$(\rho+o(1))h\log x$. For a prime $P\nmid M$, inclusion--exclusion
+over the divisors of $M$ counts the multiples of $P^j$ in this
+sum as $\rho h/P^j+O_M(1)$. For $P\le h$ the total error after
+weighting by $\log P$ and summing over $P^j\le x+h$ is
+$O_M(\pi(h)\log(2x))=O_M(h)$. We use Mertens' first theorem in the form
+$\sum_{P\le h}\log P/(P-1)=\log h+O(1)$. To see this here, put
+$H=\lfloor h\rfloor$ and expand $\log H!$ by prime powers. The terms
+with power at least two total $O(H\sum_P \log P/(P(P-1)))=O(H)$.
+Replacing $\lfloor H/P\rfloor$ by $H/P$ in the first powers costs
+$O(\sum_{P\le H}\log P)=O(H)$ by the prime number theorem. Now
+$\log H!=H\log H+O(H)$ by integral comparison, and using $P-1$ in
+the denominator changes the normalized sum by $O(1)$. Thus the
+logarithmic mass from $P>h$, initially counted with multiplicity,
+is at least $(\rho(1-a)-o(1))h\log x$.
+
+The same lower bound holds counting a prime divisor only once per
+integer. Indeed $sP^2\in(x,x+h]$ with $P>h$ implies
+$s\le2x^{1-2a}$. For a given $s$ the interval for $P$ has length
+at most $h/\sqrt{sx}<1$. Also $P^3>x+h$ for large $x$. The
+discarded contribution is $O(x^{1-2a}\log x)=o(h\log x)$.
+If the interval contained no such product, every remaining cofactor $k=n/P$ would satisfy
+$h<k\le x^{1-a}+1$ and $(k,M)=1$. The possible single integer $k$
+past $x^{1-a}$ contributes $O(\log x)$, since $h/k<1$. It
+suffices to bound the mass for $x^a<k\le x^{1-a}$.
+
+\smallskip
+\noindent\emph{Remainder in one cofactor interval.}
+Fix a bin $x^u<k\le x^v$ with $a\le u<v\le1-a$.
+Use the multiset of integers $b$ in $x<kb\le x+h$ over the chosen
+$k$ with $(k,M)=1$, counting a separate entry at each cofactor.
+Writing $A_d$ for the number of entries divisible by $d$, we have
+\begin{equation}\label{eq:Ad}
+ A_d=\frac{h S}{d}+E_d,\qquad
+ S=\sum_{\substack{x^u<k\le x^v\\(k,M)=1}}\frac1k
+    =\rho(v-u)\log x+O_M(1).
+\end{equation}
+The last equality follows from the periodic count by partial summation.
+
+For clarity, the analytic estimate we use is
+Lemma~4.2 of Laishram and Murty \cite{LM}. Put
+$\psi(z)=z-\lfloor z\rfloor-1/2$. For $U\ge1$, $U\le\eta\le2U$,
+$3\le V<V_1\le2V$ and $V_1\ge V+1$, it gives
+\[
+ \left|\sum_{V\le l\le V_1}\psi(\eta/l)\right|
+ \ll V^{1/2}\log V+V^{3/2}U^{-1/2}+U^{1/3}.
+\]
+To use it with the cofactor restriction, expand
+$\ind_{(k,M)=1}=\sum_{s\mid(k,M)}\mu_{\rm ar}(s)$, where
+$\mu_{\rm ar}$ is the M\"obius function. Substitute $k=sl$ in the
+difference of the floors of $(x+h)/(kd)$ and $x/(kd)$. Their linear
+terms give the main term of \eqref{eq:Ad}. Split the remaining sum
+over $l$ into dyadic intervals, with a possible partial interval.
+Use $U=x/(sd)$ and $\eta=U$ or $(x+h)/(sd)$. Here $s\mid M$ is
+bounded and $d\le x^\delta$ at the levels below, so $U\ge1$ and
+$U\le\eta\le2U$ eventually. The lower endpoint tends to infinity.
+An interval of length less than one costs $O(1)$ and endpoint
+conventions cost $O(1)$ per interval. Since $V\le x^v/s$, summation
+over the $O(\log x)$ intervals and the finitely many divisors yields
+\begin{equation}\label{eq:saw}
+ |E_d|\ll_M
+ \bigl(x^{v/2}+x^{(3v-1)/2}d^{1/2}+x^{1/3}\bigr)(\log x)^2 .
+\end{equation}
+
+\smallskip
+\noindent\emph{Upper sieve with its leading constant.}
+Let $R=\lfloor x^{\delta/2}\rfloor$ with $0<\delta/2<1-v$.
+The following weights are supported on squarefree $i\le R$. Put
+\[
+ G=\sum_{d\le R}\frac{\mu_{\rm ar}(d)^2}{\varphi(d)},\qquad
+ \sum_{\substack{i\le R\\d\mid i}}\frac{\lambda_i}{i}
+   =\frac{\mu_{\rm ar}(d)}{G\varphi(d)}
+   \quad(d\le R\ \text{squarefree}).
+\]
+Inversion over squarefree multiples gives
+\[
+ \lambda_i=\frac{\mu_{\rm ar}(i)i}{G\varphi(i)}
+ \sum_{\substack{d\le R/i\\(d,i)=1}}
+               \frac{\mu_{\rm ar}(d)^2}{\varphi(d)} .
+\]
+In particular $\lambda_1=1$ and $|\lambda_i|\le1$. For the latter
+inequality, multiply each squarefree $d$ in the last sum by each
+divisor $e$ of $i$. These distinct products occur in $G$, and
+$\sum_{e\mid i}1/\varphi(e)=i/\varphi(i)$. Writing $[i,j]$ for the
+least common multiple and using $\gcd(i,j)=\sum_{d\mid i,j}\varphi(d)$,
+we get
+\[
+ \sum_{i,j\le R}\frac{\lambda_i\lambda_j}{[i,j]}
+  =\sum_{d\le R}\varphi(d)
+     \left(\sum_{\substack{i\le R\\d\mid i}}\lambda_i/i\right)^2
+  =\frac1G .
+\]
+Also $G\ge\sum_{n\le R}1/n\ge\log R$. Indeed the sum of $1/n$ over
+\emph{all} integers of squarefree radical $d$ is
+$\prod_{P\mid d}(P-1)^{-1}=1/\varphi(d)$, including $d=1$.
+
+Each entry $b>x^{1-v}>R$ that is prime contributes one to
+$(\sum_{i\mid b}\lambda_i)^2$. Summing the nonnegative squares and
+using \eqref{eq:Ad} bounds the prime count by
+$hS/G+R^2\max_{d\le R^2}|E_d|$. By \eqref{eq:saw} the error is
+$o(h)$ whenever
+\begin{equation}\label{eq:levels}
+ \max\left\{\frac v2+\delta,\frac{3v-1+3\delta}{2},
+                     \frac13+\delta\right\}<a .
+\end{equation}
+As $\log R=(\delta/2+o(1))\log x$, the prime count in this bin is at most
+\begin{equation}\label{eq:bin-count}
+ \bigl(2\rho(v-u)/\delta+o(1)\bigr)h .
+\end{equation}
+
+\smallskip
+\noindent\emph{Two levels.}
+Use $\delta_1=133/1000$ on $[a,1/2]$ and $\delta_2=9/80$ on
+$[1/2,1-a]$. At their right endpoints the triples on the left of
+\eqref{eq:levels} are, respectively,
+\[
+ (383/1000,\ 899/2000,\ 1399/3000),\qquad
+ (757/2000,\ 1867/4000,\ 107/240).
+\]
+Every entry is strictly below $117/250$, so the same bounds hold
+on all subintervals. Each prime in the bin contributes at most
+$(1-u+o(1))\log x$. Applying \eqref{eq:bin-count} and dividing by
+$\rho h\log x$ gives an upper sum for the decreasing linear
+integrand in
+\[
+ 2\int_a^{1/2}\frac{1-u}{\delta_1}\,du+
+ 2\int_{1/2}^{1-a}\frac{1-u}{\delta_2}\,du
+   =\frac{1958752}{3740625}<\frac{133}{250}=1-a .
+\]
+For an explicit finite choice divide each half into four equal bins.
+On a half $[l,v]$ the upper sum exceeds its integral by
+$(v-l)^2/(4\delta)$. The resulting coefficient is
+$1974464/3740625<133/250$. The finitely many $o(1)$ errors
+therefore preserve a strict gap for each fixed $M$. This contradicts
+the large-prime mass obtained above.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:power}]
+For the clique use Lemma~\ref{lem:sieve} with $M=2$ at $x=n+2n^a$.
+Eventually $x^a<2n^a$, so $k(p-1)=kp-k> x-x^a\ge n$ and
+$kp\le x+x^a=n+O(n^a)$. The cofactor is odd, and
+$p>x^{1-a}>k$. Restrict \eqref{eq:block-clique} to $n$ vertices.
+
+For $t$ parts put $b=\lceil m/2\rceil$, $x=b+2b^a$ and $M=(2t)!$.
+Now $k(p-1)\ge b$, and $p/k>x^{1-2a}>2t$ for sufficiently large
+$m$ at fixed $t$. Thus Theorem~\ref{thm:blocks} provides all $t$
+parts at size at least $m$ in $(2t-2)kp=(t-1)m+O_t(m^a)$ colors.
+Restrict each part to $m$ vertices. The finitely many remaining
+orders are included by increasing the constants.
+\end{proof}
+
+\section{Finite examples and reproducibility}\label{sec:finite}
+The accompanying Python program checks the finite constructions on
+their actual edge sets. For a bipartite square it composes one matching
+with the inverse of another and counts all rows on paths starting at a
+row without a predecessor. A missing row certifies a cycle. For the
+symmetric block constructions it starts at the degree-one endpoints
+of each two-color subgraph and checks that the paths account for
+every edge. Both procedures first check properness.
+
+\begin{table}[htbp]
+\centering
+\caption{Examples of the bipartite repair. The coloring on 100 rows is
+itself the corner of the construction on 206 rows. The last row deletes
+one row and one column from that graph.}\label{tab:examples}
+\smallskip
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Order per side & Exterior prime & Interval size & Colors used & Color pairs\\
+\midrule
+100 & 53  & 50  & 114 & 6,441\\
+194 & 101 & 96  & 209 & 21,736\\
+206 & 107 & 102 & 230 & 26,335\\
+205 & 107 & 102 & 230 & 26,335\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At slope two, the graph walks and slot successors agree for every
+nonzero color difference and every $2\le r\le p-1$ at primes
+$5\le p\le73$. Every cycle is tested against its boundary set and the windings are
+summed for each color difference. The return-time and multiplicity bounds are checked
+for the 52 dense pairs with even $r$ and $17\le p\le127$.
+Exact enumeration gives 6,375 conditional closure inequalities at
+$m=4$ and compares the two closing orders with direct cycle
+enumeration on 140 histories. These include both a known closing
+source and a source shared across different cycles. The program
+also checks the two diagnostic configurations and the permutation
+cycle enumerator through order seven.
+
+Table~\ref{tab:examples} gives explicit colorings obtained by
+greedily testing fresh colors against alternating paths after the
+roots have been selected. Further two-level examples use repaired
+corners of orders 48 and 94 at outer orders 100 and 194. Complete
+block examples include $K_{12},K_{30},K_{90},K_{240}$. The
+multipartite examples include $K_{3\times12}$, $K_{3\times20}$,
+$K_{2\times72}$ and the nontrivial cofactor $k=5$ for $K_{2\times220}$.
+Exact rational arithmetic checks the sieve exponents, the upper sum
+and sample Selberg quadratic forms. The probability estimates, the
+recursion for general orders and the short-interval lemma are proved
+analytically in the preceding sections.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, posed the
+problem, directed the proof strategy, and take responsibility for the
+content of the paper. AI assistants (Codex and Antigravity) contributed
+to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1.5pt plus .4pt}
+\bibitem{AMR} N. Alon, C. McDiarmid and B. Reed.
+\href{https://doi.org/10.1002/rsa.3240020303}{Acyclic coloring of graphs}.
+\emph{Random Structures Algorithms} \textbf{2} (1991), no.~3, 277--288.
+
+\bibitem{ASZ} N. Alon, B. Sudakov and A. Zaks.
+\href{https://doi.org/10.1002/jgt.1010}{Acyclic edge colorings of graphs}.
+\emph{J. Graph Theory} \textbf{37} (2001), no.~3, 157--167.
+
+\bibitem{BHP} R. C. Baker, G. Harman and J. Pintz.
+\href{https://doi.org/10.1112/plms/83.3.532}{The difference between consecutive primes, II}.
+\emph{Proc. London Math. Soc.} (3) \textbf{83} (2001), no.~3, 532--562.
+
+\bibitem{BC} M. Basavaraju and L. S. Chandran.
+\href{https://doi.org/10.1016/j.disc.2009.01.014}{A note on acyclic edge coloring of complete bipartite graphs}.
+\emph{Discrete Math.} \textbf{309} (2009), no.~13, 4646--4648.
+
+\bibitem{BCK} M. Basavaraju, L. S. Chandran and M. Kummini.
+\href{https://doi.org/10.1002/jgt.20422}{$d$-regular graphs of acyclic chromatic index at least $d+2$}.
+\emph{J. Graph Theory} \textbf{63} (2010), no.~3, 226--230.
+
+\bibitem{BMW} D. Bryant, B. M. Maenhaut and I. M. Wanless.
+\href{https://doi.org/10.1006/jcta.2001.3240}{A family of perfect factorisations of complete bipartite graphs}.
+\emph{J. Combin. Theory Ser. A} \textbf{98} (2002), no.~2, 328--342.
+
+\bibitem{Fiamcik} J. Fiam\v{c}\'{\i}k.
+\href{https://dml.cz/handle/10338.dmlcz/136170}{The acyclic chromatic class of a graph} (in Russian).
+\emph{Math. Slovaca} \textbf{28} (1978), no.~2, 139--145.
+
+\bibitem{Guldan} F. Guldan.
+\href{https://dml.cz/handle/10338.dmlcz/132110}{Acyclic chromatic index and linear arboricity of graphs}.
+\emph{Math. Slovaca} \textbf{41} (1991), no.~1, 21--27.
+
+\bibitem{LM} S. Laishram and M. Ram Murty.
+\href{https://doi.org/10.1307/mmj/1331222852}{Grimm's conjecture and smooth numbers}.
+\emph{Michigan Math. J.} \textbf{61} (2012), no.~1, 151--160.
+
+\bibitem{Li} R. Li.
+\href{https://arxiv.org/abs/2610.18923v2}{Large value estimates for Dirichlet polynomials and trilinear sums over short intervals}.
+Preprint, arXiv:2610.18923v2 (2026).
+
+\bibitem{Rosenfeld} M. Rosenfeld.
+\href{https://doi.org/10.37236/9667}{Another approach to non-repetitive colorings of graphs of bounded degree}.
+\emph{Electron. J. Combin.} \textbf{27} (2020), no.~3, Paper P3.43.
+
+\bibitem{VS} A. Venkateswarlu and S. Sarkar.
+\href{https://doi.org/10.1016/j.disc.2015.07.010}{On acyclic edge-coloring of the complete bipartite graphs $K_{2p-1,2p-1}$ for odd prime $p$}.
+\emph{Discrete Math.} \textbf{339} (2016), no.~1, 72--77.
+
+\bibitem{VSA} A. Venkateswarlu, S. Sarkar and S. M. Ananthanarayanan.
+\href{https://doi.org/10.1016/j.disc.2016.08.026}{On acyclic edge-coloring of complete bipartite graphs}.
+\emph{Discrete Math.} \textbf{340} (2017), no.~3, 481--493.
+\end{thebibliography}
+\end{document}
